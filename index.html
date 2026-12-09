@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة ستار | دخول</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #e0f2f1, #b2dfdb);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            padding: 40px 35px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        .brand-icon {
+            font-size: 48px;
+            color: #00796b;
+            background: #e0f2f1;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            box-shadow: 0 8px 20px rgba(0, 121, 107, 0.2);
+        }
+
+        h2 {
+            font-weight: 700;
+            color: #004d40;
+            margin-bottom: 5px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #00796b;
+            font-weight: 400;
+            font-size: 14px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #b2dfdb;
+            padding-bottom: 15px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #00796b;
+            font-size: 18px;
+            opacity: 0.7;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px 45px 14px 15px;
+            border: 2px solid #e0f2f1;
+            border-radius: 16px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            background: #f9fbfb;
+            transition: all 0.3s ease;
+            outline: none;
+            color: #004d40;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #00796b;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(0, 121, 107, 0.15);
+        }
+
+        input::placeholder {
+            color: #90a4ae;
+            font-weight: 300;
+        }
+
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2300796b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 15px center;
+            padding-left: 40px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #00796b, #004d40);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 121, 107, 0.3);
+            margin-top: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 28px rgba(0, 121, 107, 0.4);
+            background: linear-gradient(135deg, #00897b, #00695c);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef5350, #c62828) !important;
+            box-shadow: 0 8px 20px rgba(239, 83, 80, 0.3) !important;
+        }
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #e53935, #b71c1c) !important;
+        }
+
+        .help-links {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #455a64;
+        }
+
+        .help-links a {
+            color: #00796b;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .help-links a:hover {
+            color: #004d40;
+            text-decoration: underline;
+        }
+
+        .toggle-link {
+            color: #00796b;
+            font-weight: 700;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .toggle-link:hover {
+            color: #004d40;
+            text-decoration: underline;
+        }
+
+        .separator {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 20px 0 15px;
+        }
+
+        .separator::before,
+        .separator::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #cfd8dc;
+        }
+
+        .separator span {
+            padding: 0 15px;
+            color: #78909c;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .message {
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            margin: 10px 0 0;
+            display: none;
+            font-weight: 600;
+        }
+
+        .message.error {
+            background: #ffebee;
+            color: #c62828;
+            display: block;
+            border-right: 4px solid #c62828;
+        }
+
+        .message.success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            display: block;
+            border-right: 4px solid #2e7d32;
+        }
+
+        .logout-area {
+            display: none;
+        }
+        .logout-area .user-card {
+            background: #e0f2f1;
+            padding: 15px;
+            border-radius: 16px;
+            margin-bottom: 15px;
+        }
+        .logout-area .user-card i {
+            font-size: 40px;
+            color: #00796b;
+        }
+        .logout-area .user-card p {
+            color: #004d40;
+            font-weight: 700;
+            margin: 5px 0;
+        }
+        .logout-area .user-card small {
+            color: #00796b;
+            font-size: 14px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 20px;
+            }
+            .brand-icon {
+                width: 60px;
+                height: 60px;
+                line-height: 60px;
+                font-size: 34px;
+            }
+            h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="appContainer">
+        <div class="brand-icon">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h2>منصة ستار</h2>
+        <p class="subtitle" id="page-subtitle">تسجيل الدخول أو إنشاء حساب جديد</p>
+
+        <!-- نموذج تسجيل الدخول -->
+        <div id="login-form">
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" placeholder="البريد الإلكتروني" id="login-email">
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" placeholder="كلمة المرور" id="login-pass">
+            </div>
+
+            <button class="btn-primary" onclick="login()">
+                <i class="fas fa-sign-in-alt"></i> دخول
+            </button>
+
+            <div id="login-message" class="message"></div>
+
+            <div class="help-links">
+                <a href="https://wa.me/201211493385" target="_blank">
+                    <i class="fas fa-headset"></i> نسيت كلمة المرور؟ تواصل مع الدعم
+                </a>
+            </div>
+            <div class="separator"><span>أو</span></div>
+            <p style="font-size:15px; color:#455a64;">
+                لا تملك حساب؟ <span class="toggle-link" onclick="toggleForms()">سجل الآن</span>
+            </p>
+        </div>
+
+        <!-- نموذج التسجيل -->
+        <div id="register-form" style="display:none;">
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" placeholder="الاسم بالكامل" id="reg-name">
+            </div>
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" placeholder="البريد الإلكتروني" id="reg-email">
+            </div>
+            <div class="input-group">
+                <i class="fas fa-layer-group"></i>
+                <select id="reg-grade">
+                    <option value="1">الصف الأول الثانوي</option>
+                    <option value="2">الصف الثاني الثانوي</option>
+                    <option value="3">الصف الثالث الثانوي</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" placeholder="كلمة المرور" id="reg-pass">
+            </div>
+            <div class="input-group">
+                <i class="fas fa-check-circle"></i>
+                <input type="password" placeholder="تأكيد كلمة المرور" id="reg-confirm">
+            </div>
+
+            <button class="btn-primary" onclick="register()">
+                <i class="fas fa-user-plus"></i> تسجيل
+            </button>
+
+            <div id="register-message" class="message"></div>
+
+            <div class="separator"><span>أو</span></div>
+            <p style="font-size:15px; color:#455a64;">
+                لديك حساب بالفعل؟ <span class="toggle-link" onclick="toggleForms()">سجل دخولك</span>
+            </p>
+        </div>
+
+        <!-- منطقة خاصة بالمستخدم المسجل (بدلاً من التوجيه التلقائي) -->
+        <div class="logout-area" id="logout-area">
+            <div class="user-card">
+                <i class="fas fa-user-circle"></i>
+                <p id="user-display-name">المستخدم</p>
+                <small>✅ أنت مسجل الدخول بالفعل</small>
+            </div>
+            <button class="btn-primary" onclick="goToDashboard()" style="margin-bottom:12px;">
+                <i class="fas fa-arrow-right"></i> الذهاب إلى لوحة التحكم
+            </button>
+            <button class="btn-primary btn-danger" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> تسجيل خروج
+            </button>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="importmap">
+        {
+            "imports": {
+                "firebase/app": "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js",
+                "firebase/auth": "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js",
+                "firebase/firestore": "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import { initializeApp } from 'firebase/app';
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from 'firebase/auth';
+        import { getFirestore, doc, setDoc, getDoc } from 'firebase/firestore';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCTTOZc6-VEfYsxUkcty1a6fFGXljkR9Rs",
+            authDomain: "highschoolplatform.firebaseapp.com",
+            projectId: "highschoolplatform",
+            storageBucket: "highschoolplatform.firebasestorage.app",
+            messagingSenderId: "797608698957",
+            appId: "1:797608698957:web:c4ee40162dc163a82fa804"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        window.auth = auth;
+        window.db = db;
+        window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
+        window.signInWithEmailAndPassword = signInWithEmailAndPassword;
+        window.onAuthStateChanged = onAuthStateChanged;
+        window.signOut = signOut;
+        window.updateProfile = updateProfile;
+        window.doc = doc;
+        window.setDoc = setDoc;
+        window.getDoc = getDoc;
+
+        // ============================================================
+        // استرجاع البريد الإلكتروني المحفوظ
+        // ============================================================
+        const savedEmail = localStorage.getItem('savedEmail');
+        if (savedEmail) {
+            document.getElementById('login-email').value = savedEmail;
+        }
+
+        // ============================================================
+        // دالة التوجيه للـ Dashboard
+        // ============================================================
+        async function redirectToDashboard(user) {
+            if (user.email === 'oh624762@gmail.com') {
+                window.location.href = './admain/home.html';
+                return;
+            }
+
+            try {
+                const userDoc = await getDoc(doc(db, 'users', user.uid));
+                let role = 'student';
+                let grade = '1';
+
+                if (userDoc.exists()) {
+                    const data = userDoc.data();
+                    role = data.role || 'student';
+                    grade = data.grade || '1';
+                }
+
+                if (role === 'admin') {
+                    window.location.href = './admain/home.html';
+                } else {
+                    window.location.href = `./${grade}sec/home.html`;
+                }
+            } catch (error) {
+                console.error('خطأ في جلب بيانات المستخدم:', error);
+                window.location.href = './1sec/home.html';
+            }
+        }
+
+        // ============================================================
+        // مراقبة حالة تسجيل الدخول (من غير توجيه تلقائي)
+        // ============================================================
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const logoutArea = document.getElementById('logout-area');
+        const userDisplayName = document.getElementById('user-display-name');
+        const pageSubtitle = document.getElementById('page-subtitle');
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // 👇 المستخدم مسجل → نعرض له منطقة "مسجل دخول" بدل التوجيه التلقائي
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'none';
+                logoutArea.style.display = 'block';
+                pageSubtitle.textContent = 'مرحباً بعودتك 👋';
+
+                // عرض اسم المستخدم
+                userDisplayName.textContent = user.displayName || user.email || 'المستخدم';
+
+                // إخفاء أي رسائل خطأ سابقة
+                document.getElementById('login-message').className = 'message';
+                document.getElementById('login-message').textContent = '';
+                document.getElementById('register-message').className = 'message';
+                document.getElementById('register-message').textContent = '';
+            } else {
+                // 👇 المستخدم غير مسجل → نعرض نماذج الدخول
+                loginForm.style.display = 'block';
+                registerForm.style.display = 'none';
+                logoutArea.style.display = 'none';
+                pageSubtitle.textContent = 'تسجيل الدخول أو إنشاء حساب جديد';
+
+                document.getElementById('login-message').className = 'message';
+                document.getElementById('login-message').textContent = '';
+                document.getElementById('register-message').className = 'message';
+                document.getElementById('register-message').textContent = '';
+            }
+        });
+
+        // ============================================================
+        // دالة التسجيل (بعد النجاح يتم التوجيه لأن المستخدم تعمد التسجيل)
+        // ============================================================
+        window.register = async function() {
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const grade = document.getElementById('reg-grade').value;
+            const pass = document.getElementById('reg-pass').value;
+            const confirm = document.getElementById('reg-confirm').value;
+            const msg = document.getElementById('register-message');
+
+            msg.className = 'message';
+            msg.textContent = '';
+
+            if (!name || !email || !pass || !confirm) {
+                msg.className = 'message error';
+                msg.textContent = '⚠️ جميع الحقول مطلوبة.';
+                return;
+            }
+            if (pass.length < 6) {
+                msg.className = 'message error';
+                msg.textContent = '⚠️ كلمة المرور يجب أن تكون 6 أحرف على الأقل.';
+                return;
+            }
+            if (pass !== confirm) {
+                msg.className = 'message error';
+                msg.textContent = '⚠️ كلمات المرور غير متطابقة!';
+                return;
+            }
+
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
+                const user = userCredential.user;
+                await updateProfile(user, { displayName: name });
+
+                let role = 'student';
+                if (email === 'oh624762@gmail.com') {
+                    role = 'admin';
+                }
+
+                await setDoc(doc(db, 'users', user.uid), {
+                    fullName: name,
+                    email: email,
+                    grade: grade,
+                    role: role,
+                    createdAt: new Date().toISOString()
+                });
+
+                localStorage.setItem('savedEmail', email);
+
+                msg.className = 'message success';
+                msg.textContent = '✅ تم التسجيل بنجاح! جاري التوجيه...';
+                setTimeout(() => {
+                    redirectToDashboard(user);
+                }, 1000);
+            } catch (error) {
+                console.error(error);
+                let errorMsg = '⚠️ حدث خطأ أثناء التسجيل.';
+                if (error.code === 'auth/email-already-in-use') {
+                    errorMsg = '⚠️ هذا البريد الإلكتروني مستخدم بالفعل.';
+                } else if (error.code === 'auth/invalid-email') {
+                    errorMsg = '⚠️ البريد الإلكتروني غير صالح.';
+                }
+                msg.className = 'message error';
+                msg.textContent = errorMsg;
+            }
+        };
+
+        // ============================================================
+        // دالة تسجيل الدخول (بعد النجاح يتم التوجيه)
+        // ============================================================
+        window.login = async function() {
+            const email = document.getElementById('login-email').value.trim();
+            const pass = document.getElementById('login-pass').value;
+            const msg = document.getElementById('login-message');
+
+            msg.className = 'message';
+            msg.textContent = '';
+
+            if (!email || !pass) {
+                msg.className = 'message error';
+                msg.textContent = '⚠️ الرجاء إدخال البريد وكلمة المرور.';
+                return;
+            }
+
+            try {
+                const userCredential = await signInWithEmailAndPassword(auth, email, pass);
+                localStorage.setItem('savedEmail', email);
+
+                msg.className = 'message success';
+                msg.textContent = '✅ تم تسجيل الدخول بنجاح! جاري التوجيه...';
+                setTimeout(() => {
+                    redirectToDashboard(userCredential.user);
+                }, 1000);
+            } catch (error) {
+                console.error(error);
+                let errorMsg = '⚠️ فشل تسجيل الدخول. تحقق من بياناتك.';
+                if (error.code === 'auth/user-not-found') {
+                    errorMsg = '⚠️ لا يوجد مستخدم بهذا البريد.';
+                } else if (error.code === 'auth/wrong-password') {
+                    errorMsg = '⚠️ كلمة المرور غير صحيحة.';
+                } else if (error.code === 'auth/invalid-email') {
+                    errorMsg = '⚠️ البريد الإلكتروني غير صالح.';
+                }
+                msg.className = 'message error';
+                msg.textContent = errorMsg;
+            }
+        };
+
+        // ============================================================
+        // دالة التبديل بين نماذج الدخول والتسجيل
+        // ============================================================
+        window.toggleForms = function() {
+            const login = document.getElementById('login-form');
+            const reg = document.getElementById('register-form');
+            document.getElementById('login-message').className = 'message';
+            document.getElementById('login-message').textContent = '';
+            document.getElementById('register-message').className = 'message';
+            document.getElementById('register-message').textContent = '';
+
+            if (login.style.display === 'none') {
+                login.style.display = 'block';
+                reg.style.display = 'none';
+            } else {
+                login.style.display = 'none';
+                reg.style.display = 'block';
+            }
+        };
+
+        // ============================================================
+        // دالة الذهاب إلى لوحة التحكم (يدوياً)
+        // ============================================================
+        window.goToDashboard = function() {
+            const user = auth.currentUser;
+            if (user) {
+                redirectToDashboard(user);
+            } else {
+                // لو حصل خلل نرجع المستخدم للشاشة الرئيسية
+                location.reload();
+            }
+        };
+
+        // ============================================================
+        // دالة تسجيل الخروج
+        // ============================================================
+        window.logout = async function() {
+            try {
+                await signOut(auth);
+                // onAuthStateChanged هيتعامل مع إخفاء المنطقة وعرض النماذج تلقائياً
+                console.log('تم تسجيل الخروج بنجاح');
+            } catch (error) {
+                console.error(error);
+                alert('حدث خطأ أثناء تسجيل الخروج');
+            }
+        };
+
+        console.log('✅ Firebase جاهز - منع التوجيه التلقائي عند فتح صفحة الدخول');
+    </script>
+</body>
+</html>

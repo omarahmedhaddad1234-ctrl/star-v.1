@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الأدمن - الثانوي | منصة ستار</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f0f5f4;
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+        header {
+            background: linear-gradient(135deg, #004d40 0%, #00796b 100%);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 8px 25px rgba(0, 77, 64, 0.25);
+            border-bottom: 3px solid rgba(144, 224, 239, 0.25);
+        }
+        .site-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .site-title i {
+            color: #a5d6a7;
+        }
+        .site-title .badge {
+            background: rgba(255,255,255,0.15);
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #c8e6c9;
+        }
+        .user-info button {
+            background: rgba(255,255,255,0.12);
+            border: none;
+            color: #fff;
+            padding: 6px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            font-family: 'Cairo', sans-serif;
+        }
+        .user-info button:hover {
+            background: rgba(255,255,255,0.28);
+        }
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        .card {
+            background: rgba(255,255,255,0.88);
+            backdrop-filter: blur(6px);
+            border-radius: 24px;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.04);
+        }
+        .card h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #004d40;
+            border-bottom: 2px solid #d0e2ef;
+            padding-bottom: 0.6rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card h2 i {
+            color: #00796b;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #0a2a3b;
+            margin-bottom: 0.3rem;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 2px solid #e0f2f1;
+            border-radius: 16px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            background: #f9fbfb;
+            transition: 0.3s;
+            outline: none;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #00796b;
+            box-shadow: 0 0 0 4px rgba(0,121,107,0.12);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .radio-group label {
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .btn {
+            padding: 0.7rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #00796b, #004d40);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(0,121,107,0.3);
+        }
+        .btn-danger {
+            background: #e74c3c;
+            color: #fff;
+        }
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+        .btn-sm {
+            padding: 0.3rem 1rem;
+            font-size: 0.85rem;
+        }
+        .table-wrap {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        th, td {
+            padding: 0.7rem 0.5rem;
+            border-bottom: 1px solid #e8f0ed;
+            text-align: center;
+        }
+        th {
+            background: #e8f0ed;
+            color: #004d40;
+            font-weight: 700;
+        }
+        .status-badge {
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .status-active { background: #d4edda; color: #155724; }
+        .status-closed { background: #f8d7da; color: #721c24; }
+        .status-expired { background: #fff3cd; color: #856404; }
+        .progress-container {
+            margin: 0.5rem 0;
+        }
+        .progress-bar {
+            height: 8px;
+            background: #e0f2f1;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00796b, #004d40);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        .msg {
+            padding: 0.8rem 1rem;
+            border-radius: 16px;
+            margin-top: 0.5rem;
+            display: none;
+        }
+        .msg-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .msg-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        @media (max-width: 700px) {
+            .form-row { grid-template-columns: 1fr; }
+            header { flex-direction: column; text-align: center; }
+            .site-title { font-size: 1.4rem; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="site-title">
+            <i class="fas fa-graduation-cap"></i>
+            ستار
+            <span class="badge">لوحة الأدمن - الثانوي</span>
+        </div>
+        <div class="user-info">
+            <button id="logoutBtn"><i class="fas fa-sign-out-alt"></i> خروج</button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===== إضافة واجب جديد ===== -->
+        <div class="card">
+            <h2><i class="fas fa-tasks"></i> إضافة واجب جديد</h2>
+            <form id="taskForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>📚 المادة</label>
+                        <select id="taskSubject">
+                            <option value="math">رياضيات</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>🎓 الصف الدراسي</label>
+                        <select id="taskGrade">
+                            <option value="1">الصف الأول الثانوي</option>
+                            <option value="2">الصف الثاني الثانوي</option>
+                            <option value="3">الصف الثالث الثانوي</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>🏷️ عنوان الواجب</label>
+                    <input type="text" id="taskTitle" placeholder="مثال: واجب الدرس الأول">
+                </div>
+                <div class="form-group">
+                    <label>📝 الوصف</label>
+                    <textarea id="taskDesc" rows="3" placeholder="المطلوب من الطلاب"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>⏰ آخر موعد</label>
+                    <input type="date" id="taskDeadline">
+                </div>
+                <button type="submit" class="btn btn-primary">➕ إضافة الواجب</button>
+                <div id="taskMsg" class="msg"></div>
+            </form>
+        </div>
+
+        <!-- ===== رفع محتوى جديد ===== -->
+        <div class="card">
+            <h2><i class="fas fa-upload"></i> رفع محتوى جديد</h2>
+            <form id="uploadForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>📚 الصف الدراسي</label>
+                        <select id="grade">
+                            <option value="1">الصف الأول الثانوي</option>
+                            <option value="2">الصف الثاني الثانوي</option>
+                            <option value="3">الصف الثالث الثانوي</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>📖 المادة</label>
+                        <select id="subject">
+                            <option value="math">رياضيات</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>🏷️ نوع المحتوى</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="contentType" value="lesson" checked> 📹 فيديو شرح</label>
+                        <label><input type="radio" name="contentType" value="exercise"> ✏️ تدريب</label>
+                        <label><input type="radio" name="contentType" value="exam"> 📝 اختبار</label>
+                        <label><input type="radio" name="contentType" value="file"> 📄 ملف PDF / صور</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>العنوان</label>
+                    <input type="text" id="title" placeholder="مثال: الدرس الأول - الجبر" required>
+                </div>
+                <div class="form-group">
+                    <label>🔗 رابط مباشر (يوتيوب، درايف، أو أي رابط)</label>
+                    <div style="display:flex; gap:0.5rem;">
+                        <input type="url" id="directUrl" placeholder="https://www.youtube.com/..." style="flex:1;">
+                        <button type="button" id="convertDriveBtn" class="btn btn-primary btn-sm" style="white-space:nowrap;"><i class="fab fa-google-drive"></i> تحويل Drive</button>
+                    </div>
+                    <small style="color:#6a8ba0;">يمكنك وضع رابط مباشر أو رفع ملف (سيتم تجاهل الرابط إذا كان الحقل فارغاً).</small>
+                </div>
+                <div class="form-group">
+                    <label>📁 أو رفع ملف من جهازك</label>
+                    <input type="file" id="fileInput" accept="video/*,application/pdf,image/*" style="width:100%; padding:0.5rem; border:2px dashed #d0e2ef; border-radius:16px;">
+                </div>
+                <div id="progressContainer" style="display:none;">
+                    <div style="display:flex; justify-content:space-between; font-size:0.9rem;">
+                        <span>جاري الرفع...</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progressBar" class="progress-fill"></div>
+                    </div>
+                </div>
+                <button type="submit" id="submitBtn" class="btn btn-primary"><i class="fas fa-cloud-upload-alt"></i> حفظ المحتوى</button>
+                <div id="uploadMessage" class="msg"></div>
+            </form>
+        </div>
+
+        <!-- ===== جدول المحتويات المرفوعة ===== -->
+        <div class="card">
+            <h2><i class="fas fa-list"></i> آخر المحتويات المرفوعة</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>الصف</th><th>المادة</th><th>النوع</th><th>العنوان</th><th>الرابط</th><th>إجراء</th></tr>
+                    </thead>
+                    <tbody id="contentTableBody">
+                        <tr><td colspan="6" class="text-center" style="color:#6a8ba0; padding:1.5rem;">جاري التحميل...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== جدول الواجبات المنشورة ===== -->
+        <div class="card">
+            <h2><i class="fas fa-list-check"></i> قائمة الواجبات المنشورة</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>العنوان</th><th>المادة</th><th>الصف</th><th>الموعد</th><th>الحالة</th><th>إجراء</th></tr>
+                    </thead>
+                    <tbody id="taskTableBody">
+                        <tr><td colspan="6" class="text-center" style="color:#6a8ba0; padding:1.5rem;">جاري التحميل...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ========================================================== -->
+    <!-- Firebase SDK (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+
+    <script>
+        // ===== إعدادات Firebase =====
+        const firebaseConfig = {
+            apiKey: "AIzaSyCTTOZc6-VEfYsxUkcty1a6fFGXljkR9Rs",
+            authDomain: "highschoolplatform.firebaseapp.com",
+            projectId: "highschoolplatform",
+            storageBucket: "highschoolplatform.firebasestorage.app",
+            messagingSenderId: "797608698957",
+            appId: "1:797608698957:web:c4ee40162dc163a82fa804"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        const storage = firebase.storage();
+
+        // ===== التحقق من حالة المستخدم باستخدام Firebase Auth (بدلاً من sessionStorage) =====
+        auth.onAuthStateChanged((user) => {
+            if (!user) {
+                // غير مسجل → اذهب إلى صفحة الدخول
+                window.location.href = "../index.html";
+                return;
+            }
+            // تحقق من البريد الإلكتروني للمدير
+            if (user.email !== "oh624762@gmail.com") {
+                // إذا كان مستخدم عادي، يذهب إلى لوحة تحكم الطالب أو صفحة الدخول
+                // يمكنك توجيهه إلى صفحة الطالب المناسبة بدلاً من ذلك
+                window.location.href = "../index.html"; // أو مثلاً "../1sec/home.html"
+                return;
+            }
+            // ✅ مدير معتمد، تابع تحميل الصفحة
+            // يمكنك عرض اسم المستخدم في مكان ما إذا أردت
+            console.log("مرحباً أيها المدير", user.displayName || user.email);
+            // تحميل البيانات
+            loadRecentContent();
+            loadTasks();
+        });
+
+        // ===== عناصر DOM =====
+        const taskForm = document.getElementById('taskForm');
+        const taskMsg = document.getElementById('taskMsg');
+        const taskTableBody = document.getElementById('taskTableBody');
+
+        const uploadForm = document.getElementById('uploadForm');
+        const uploadMsg = document.getElementById('uploadMessage');
+        const contentTableBody = document.getElementById('contentTableBody');
+        const fileInput = document.getElementById('fileInput');
+        const directUrlInput = document.getElementById('directUrl');
+        const convertDriveBtn = document.getElementById('convertDriveBtn');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressBar = document.getElementById('progressBar');
+        const progressPercent = document.getElementById('progressPercent');
+        const submitBtn = document.getElementById('submitBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        // ===== دوال مساعدة =====
+        function getGradeLabel(grade) {
+            const map = { '1': 'الأول ثانوي', '2': 'الثاني ثانوي', '3': 'الثالث ثانوي' };
+            return map[grade] || grade;
+        }
+        function getSubjectLabel(subject) {
+            const map = { arabic: 'عربي', english: 'إنجليزي', math: 'رياضيات', science: 'علوم', social: 'دراسات' };
+            return map[subject] || subject;
+        }
+        function getTypeLabel(type) {
+            const map = { lesson: 'فيديو', exercise: 'تدريب', exam: 'اختبار', file: 'ملف' };
+            return map[type] || type;
+        }
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>"']/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                if (m === '"') return '&quot;';
+                return '&#39;';
+            });
+        }
+        function truncate(str, len) {
+            if (!str) return '';
+            return str.length > len ? str.substr(0, len-3) + '...' : str;
+        }
+        function showUploadMessage(msg, type) {
+            uploadMsg.classList.remove('hidden', 'msg-success', 'msg-error');
+            uploadMsg.className = 'msg ' + (type === 'success' ? 'msg-success' : 'msg-error');
+            uploadMsg.textContent = msg;
+            uploadMsg.style.display = 'block';
+            setTimeout(() => { uploadMsg.style.display = 'none'; }, 5000);
+        }
+        function showTaskMessage(msg, type) {
+            taskMsg.classList.remove('hidden', 'msg-success', 'msg-error');
+            taskMsg.className = 'msg ' + (type === 'success' ? 'msg-success' : 'msg-error');
+            taskMsg.textContent = msg;
+            taskMsg.style.display = 'block';
+            setTimeout(() => { taskMsg.style.display = 'none'; }, 5000);
+        }
+
+        // ===== تحويل رابط Drive =====
+        function convertGoogleDriveUrl(url) {
+            if (!url) return '';
+            url = url.trim();
+            // أي رابط درايف (مشاركة / تحميل / معاينة) → رابط معاينة يشتغل جوه المشغّل
+            const match = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=download&)?id=)([\w-]{10,})/);
+            if (match && match[1]) return `https://drive.google.com/file/d/${match[1]}/preview`;
+            return url;
+        }
+        convertDriveBtn.addEventListener('click', () => {
+            const raw = directUrlInput.value.trim();
+            if (!raw) return showUploadMessage('⚠️ الرجاء إدخال رابط Google Drive أولاً', 'error');
+            directUrlInput.value = convertGoogleDriveUrl(raw);
+            showUploadMessage('✅ تم تحويل الرابط إلى صيغة مباشرة', 'success');
+        });
+
+        // ===== تحميل المحتويات =====
+        async function loadRecentContent() {
+            try {
+                const snapshot = await db.collection('content').orderBy('createdAt', 'desc').limit(20).get();
+                if (snapshot.empty) {
+                    contentTableBody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#6a8ba0; padding:1.5rem;">لا يوجد محتوى مرفوع بعد</td></tr>';
+                    return;
+                }
+                let html = '';
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    html += `
+                        <tr>
+                            <td>${getGradeLabel(data.grade)}</td>
+                            <td>${getSubjectLabel(data.subject)}</td>
+                            <td>${getTypeLabel(data.contentType)}</td>
+                            <td>${escapeHtml(data.title)}</td>
+                            <td><a href="${escapeHtml(data.mediaUrl)}" target="_blank" style="color:#00796b;">${escapeHtml(truncate(data.mediaUrl, 30))}</a></td>
+                            <td><button onclick="deleteContent('${doc.id}')" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></button></td>
+                        </tr>
+                    `;
+                });
+                contentTableBody.innerHTML = html;
+            } catch (err) {
+                console.error(err);
+                contentTableBody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#c62828; padding:1.5rem;">خطأ في التحميل</td></tr>';
+            }
+        }
+
+        window.deleteContent = async (docId) => {
+            if (!confirm('هل أنت متأكد من حذف هذا المحتوى؟')) return;
+            try {
+                const docRef = db.collection('content').doc(docId);
+                const snap = await docRef.get();
+                const mediaUrl = snap.data()?.mediaUrl;
+                if (mediaUrl && mediaUrl.includes('firebasestorage.googleapis.com')) {
+                    try { await storage.refFromURL(mediaUrl).delete(); } catch(e) { console.warn('فشل حذف الملف', e); }
+                }
+                await docRef.delete();
+                showUploadMessage('🗑️ تم الحذف', 'success');
+                loadRecentContent();
+            } catch (err) {
+                alert('فشل الحذف: ' + err.message);
+            }
+        };
+
+        // ===== رفع المحتوى =====
+        uploadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const grade = document.getElementById('grade').value;
+            const subject = document.getElementById('subject').value;
+            const contentType = document.querySelector('input[name="contentType"]:checked').value;
+            const title = document.getElementById('title').value.trim();
+            const directUrl = directUrlInput.value.trim();
+            const file = fileInput.files[0];
+
+            if (!title) return showUploadMessage('⚠️ الرجاء إدخال العنوان', 'error');
+
+            let finalMediaUrl = null;
+
+            // حالة الرابط المباشر
+            if (directUrl) {
+                finalMediaUrl = convertGoogleDriveUrl(directUrl);
+                try {
+                    await db.collection('content').add({
+                        grade, subject, contentType, title,
+                        mediaUrl: finalMediaUrl,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    showUploadMessage('✅ تم حفظ المحتوى بالرابط', 'success');
+                    uploadForm.reset();
+                    document.querySelector('input[name="contentType"][value="lesson"]').checked = true;
+                    directUrlInput.value = '';
+                    fileInput.value = '';
+                    loadRecentContent();
+                } catch (err) {
+                    showUploadMessage('❌ خطأ في الحفظ: ' + err.message, 'error');
+                }
+                return;
+            }
+
+            // حالة رفع ملف
+            if (!file) return showUploadMessage('⚠️ إما أن تضع رابطاً أو تختار ملفاً', 'error');
+
+            submitBtn.disabled = true;
+            progressContainer.style.display = 'block';
+            progressBar.style.width = '0%';
+            progressPercent.textContent = '0%';
+
+            try {
+                const ext = file.name.split('.').pop();
+                const fileName = `${Date.now()}_${Math.random().toString(36).substring(2,8)}.${ext}`;
+                let folder = 'others';
+                if (contentType === 'lesson') folder = 'videos';
+                else if (contentType === 'exercise') folder = 'exercises';
+                else if (contentType === 'exam') folder = 'exams';
+                else if (contentType === 'file') folder = 'files';
+                const storagePath = `content/${folder}/${grade}/${subject}/${fileName}`;
+                const storageRef = storage.ref(storagePath);
+                const uploadTask = storageRef.put(file);
+
+                uploadTask.on('state_changed',
+                    (snapshot) => {
+                        const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+                        progressBar.style.width = progress + '%';
+                        progressPercent.textContent = Math.round(progress) + '%';
+                    },
+                    (error) => {
+                        console.error(error);
+                        showUploadMessage('❌ فشل رفع الملف: ' + error.message, 'error');
+                        submitBtn.disabled = false;
+                        progressContainer.style.display = 'none';
+                    },
+                    async () => {
+                        const downloadURL = await uploadTask.snapshot.ref.getDownloadURL();
+                        await db.collection('content').add({
+                            grade, subject, contentType, title,
+                            mediaUrl: downloadURL,
+                            originalFileName: file.name,
+                            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+                        showUploadMessage('✅ تم رفع المحتوى بنجاح', 'success');
+                        uploadForm.reset();
+                        document.querySelector('input[name="contentType"][value="lesson"]').checked = true;
+                        fileInput.value = '';
+                        submitBtn.disabled = false;
+                        progressContainer.style.display = 'none';
+                        loadRecentContent();
+                    }
+                );
+            } catch (err) {
+                console.error(err);
+                showUploadMessage('❌ خطأ: ' + err.message, 'error');
+                submitBtn.disabled = false;
+                progressContainer.style.display = 'none';
+            }
+        });
+
+        // ===== إدارة الواجبات =====
+        // إضافة واجب
+        taskForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const grade = document.getElementById('taskGrade').value;
+            const subject = document.getElementById('taskSubject').value;
+            const title = document.getElementById('taskTitle').value.trim();
+            const description = document.getElementById('taskDesc').value.trim();
+            const deadline = document.getElementById('taskDeadline').value;
+
+            if (!title) return showTaskMessage('⚠️ اكتب عنوان الواجب', 'error');
+            if (!deadline) return showTaskMessage('⚠️ حدد آخر موعد', 'error');
+
+            try {
+                await db.collection('tasks').add({
+                    grade, subject: subject, subjectId: subject, title, description,
+                    deadline: deadline,
+                    status: 'active',
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                showTaskMessage('✅ تم إضافة الواجب بنجاح', 'success');
+                taskForm.reset();
+                loadTasks();
+            } catch (err) {
+                showTaskMessage('❌ خطأ: ' + err.message, 'error');
+            }
+        });
+
+        // عرض الواجبات
+        async function loadTasks() {
+            try {
+                const snapshot = await db.collection('tasks').orderBy('createdAt', 'desc').get();
+                if (snapshot.empty) {
+                    taskTableBody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#6a8ba0; padding:1.5rem;">لا توجد واجبات منشورة</td></tr>';
+                    return;
+                }
+                const now = new Date();
+                let html = '';
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    const deadlineDate = data.deadline ? new Date(data.deadline) : null;
+                    let displayStatus = data.status;
+                    if (data.status === 'active' && deadlineDate && deadlineDate < now) displayStatus = 'expired';
+
+                    const statusMap = {
+                        'active': '<span class="status-badge status-active">🟢 نشط</span>',
+                        'closed': '<span class="status-badge status-closed">🔴 مغلق</span>',
+                        'expired': '<span class="status-badge status-expired">🟡 منتهي</span>'
+                    };
+                    const statusBadge = statusMap[displayStatus] || displayStatus;
+                    const deadlineFormatted = data.deadline ? new Date(data.deadline).toLocaleDateString('ar-EG') : 'غير محدد';
+
+                    html += `
+                        <tr>
+                            <td>${escapeHtml(data.title)}</td>
+                            <td>${getSubjectLabel(data.subjectId)}</td>
+                            <td>${getGradeLabel(data.grade)}</td>
+                            <td>${deadlineFormatted}</td>
+                            <td>${statusBadge}</td>
+                            <td>
+                                ${data.status === 'active' || displayStatus === 'expired' ? 
+                                    `<button onclick="toggleTaskStatus('${doc.id}', '${data.status}')" class="btn btn-primary btn-sm" style="background:#2c7a5a;"><i class="fas fa-toggle-on"></i> إغلاق</button>` :
+                                    `<button onclick="toggleTaskStatus('${doc.id}', '${data.status}')" class="btn btn-sm" style="background:#9e9e9e; color:white;"><i class="fas fa-toggle-off"></i> فتح</button>`
+                                }
+                                <button onclick="deleteTask('${doc.id}')" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                taskTableBody.innerHTML = html;
+            } catch (err) {
+                console.error(err);
+                taskTableBody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#c62828; padding:1.5rem;">خطأ في تحميل الواجبات</td></tr>';
+            }
+        }
+
+        // تغيير حالة الواجب
+        window.toggleTaskStatus = async (taskId, currentStatus) => {
+            const newStatus = currentStatus === 'active' ? 'closed' : 'active';
+            if (!confirm(`تغيير الحالة إلى "${newStatus === 'active' ? 'نشط' : 'مغلق'}"؟`)) return;
+            try {
+                await db.collection('tasks').doc(taskId).update({ status: newStatus });
+                showTaskMessage(`✅ تم تغيير الحالة إلى ${newStatus === 'active' ? 'نشط' : 'مغلق'}`, 'success');
+                loadTasks();
+            } catch (err) {
+                alert('فشل التحديث: ' + err.message);
+            }
+        };
+
+        // حذف واجب
+        window.deleteTask = async (taskId) => {
+            if (!confirm('هل أنت متأكد من حذف هذا الواجب؟')) return;
+            try {
+                await db.collection('tasks').doc(taskId).delete();
+                showTaskMessage('🗑️ تم حذف الواجب', 'success');
+                loadTasks();
+            } catch (err) {
+                alert('فشل الحذف: ' + err.message);
+            }
+        };
+
+        // ===== تسجيل الخروج =====
+        logoutBtn.addEventListener('click', () => {
+            auth.signOut().then(() => {
+                // بعد تسجيل الخروج، onAuthStateChanged سيعيد التوجيه تلقائياً
+            }).catch(err => console.error(err));
+        });
+
+        // (تم نقل تحميل البيانات إلى onAuthStateChanged)
+        console.log('✅ لوحة الأدمن جاهزة وتعتمد على Firebase Auth مباشرة');
+    </script>
+
+</body>
+</html>

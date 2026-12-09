@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email == 'oh624762@gmail.com';
+    }
+
+    function myUserDoc() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function isActivated() {
+      return isSignedIn()
+        && exists(myUserDoc())
+        && get(myUserDoc()).data.get('isActivated', false) == true;
+    }
+
+    // التفعيل مسموح بس لو الحساب مش مفعّل،
+    // أو لو فيه كود تفعيل اتعلّم إنه مستخدم بنفس الطالب في نفس العملية
+    function activationIsLegit() {
+      return request.resource.data.get('isActivated', false) == false
+        || (
+          request.resource.data.get('activatedCode', '') != ''
+          && existsAfter(/databases/$(database)/documents/activation_codes/$(request.resource.data.activatedCode))
+          && getAfter(/databases/$(database)/documents/activation_codes/$(request.resource.data.activatedCode)).data.usedBy == request.auth.token.email
+        );
+    }
+
+    // ===== حسابات الطلاب =====
+    match /users/{uid} {
+      allow read: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
+      allow create: if isSignedIn() && request.auth.uid == uid
+        && request.resource.data.get('role', 'student') == 'student'
+        && activationIsLegit();
+      allow update: if isAdmin() || (
+        isSignedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isActivated', 'grade', 'fullName', 'activatedCode', 'createdAt'])
+        && request.resource.data.get('role', 'student') == resource.data.get('role', 'student')
+        && activationIsLegit()
+      );
+      allow delete: if isAdmin();
+    }
+
+    // ===== أكواد التفعيل =====
+    // رقم الوثيقة = الكود نفسه، فالطالب يقدر يقرأ كوده هو بس
+    match /activation_codes/{codeId} {
+      allow get: if isSignedIn();
+      allow list: if isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && resource.data.used == false
+        && request.resource.data.used == true
+        && request.resource.data.usedBy == request.auth.token.email
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'usedBy', 'usedAt'])
+      );
+    }
+
+    // ===== المحتوى: الطالب المفعّل بس يقدر يقراه =====
+    match /content/{docId} {
+      allow read: if isAdmin() || isActivated();
+      allow write: if isAdmin();
+    }
+
+    // ===== الواجبات =====
+    match /tasks/{taskId} {
+      allow read: if isAdmin() || isActivated();
+      allow write: if isAdmin();
+    }
+
+    // ===== تسليمات الطلاب =====
+    match /submissions/{subId} {
+      allow read: if isAdmin() || (isActivated() && resource.data.studentEmail == request.auth.token.email);
+      allow create: if isActivated()
+        && request.resource.data.studentEmail == request.auth.token.email
+        && request.resource.data.status == 'pending';
+      allow update, delete: if isAdmin();
+    }
+
+    // أي حاجة تانية مقفولة
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

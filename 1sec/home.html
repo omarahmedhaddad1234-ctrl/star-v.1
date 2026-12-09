@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرياضيات | منصة ستار</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(145deg, #eef5f4 0%, #dce8e5 100%);
+            color: #0a2a3b;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+        header {
+            background: linear-gradient(135deg, #004d40 0%, #00796b 100%);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 8px 25px rgba(0, 77, 64, 0.25);
+            border-bottom: 3px solid rgba(144, 224, 239, 0.25);
+        }
+        .site-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .site-title i {
+            color: #a5d6a7;
+        }
+        .site-title .subject-badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #c8e6c9;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: white;
+        }
+        .user-info span {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .user-info button {
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            color: white;
+            padding: 6px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            font-family: 'Cairo', sans-serif;
+        }
+        .user-info button:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+        .tabs-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 77, 64, 0.08);
+            padding: 0.5rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            flex-wrap: nowrap;
+            scrollbar-width: none;
+        }
+        .tabs-nav::-webkit-scrollbar {
+            display: none;
+        }
+        .tab-btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            background: transparent;
+            color: #4a6a7a;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tab-btn i {
+            font-size: 1.05rem;
+        }
+        .tab-btn:hover {
+            background: rgba(0, 121, 107, 0.08);
+            color: #004d40;
+        }
+        .tab-btn.active-tab {
+            background: linear-gradient(135deg, #00796b, #004d40);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 121, 107, 0.3);
+        }
+        main {
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 0 1.5rem;
+        }
+        .activation-bar {
+            background: rgba(255, 193, 7, 0.12);
+            border: 1px solid #ffd54f;
+            border-radius: 20px;
+            padding: 1.2rem 1.8rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            backdrop-filter: blur(4px);
+        }
+        .activation-bar .lock-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #5d4e00;
+        }
+        .activation-bar .lock-info i {
+            font-size: 1.6rem;
+            color: #f9a825;
+        }
+        .activation-bar .lock-info p {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .activation-bar .lock-info small {
+            font-weight: 400;
+            font-size: 0.85rem;
+            opacity: 0.8;
+            display: block;
+        }
+        .activation-bar .code-input-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .activation-bar .code-input-group input {
+            padding: 10px 16px;
+            border: 2px solid #ffd54f;
+            border-radius: 16px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            background: white;
+            min-width: 200px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .activation-bar .code-input-group input:focus {
+            border-color: #00796b;
+            box-shadow: 0 0 0 4px rgba(0, 121, 107, 0.12);
+        }
+        .activation-bar .code-input-group button {
+            padding: 10px 28px;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00796b, #004d40);
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+        .activation-bar .code-input-group button:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 20px rgba(0, 121, 107, 0.3);
+        }
+        .activation-bar .code-input-group button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .activation-bar.unlocked {
+            background: rgba(76, 175, 80, 0.08);
+            border-color: #66bb6a;
+        }
+        .activation-bar.unlocked .lock-info i {
+            color: #43a047;
+        }
+        .activation-bar.unlocked .lock-info p {
+            color: #2e7d32;
+        }
+        .activation-bar.unlocked .code-input-group input {
+            border-color: #66bb6a;
+        }
+        #content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .content-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(6px);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .content-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0, 77, 64, 0.08);
+        }
+        .content-card .media-area {
+            position: relative;
+            background: #e8f0ed;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .content-card .media-area .preview-icon {
+            font-size: 3.5rem;
+            color: #7a9e94;
+        }
+        .content-card .media-area .locked-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(3px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            gap: 6px;
+        }
+        .content-card .media-area .locked-overlay i {
+            font-size: 2.5rem;
+            color: #ffd54f;
+        }
+        .content-card .media-area .locked-overlay span {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .content-card .media-area iframe {
+            width: 100%;
+            height: 200px;
+            border: none;
+        }
+        .content-card .card-body {
+            padding: 1.2rem 1.5rem 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .content-card .card-body h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #004d40;
+            margin-bottom: 4px;
+        }
+        .content-card .card-body .desc {
+            color: #5a7a7a;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            flex: 1;
+        }
+        .content-card .card-body .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+        }
+        .content-card .card-body .card-footer .tag {
+            font-size: 0.8rem;
+            color: #7a9e94;
+            background: #e8f0ed;
+            padding: 3px 14px;
+            border-radius: 30px;
+        }
+        .content-card .card-body .card-footer .action-btn {
+            padding: 6px 18px;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.3s;
+            background: linear-gradient(135deg, #00796b, #004d40);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .content-card .card-body .card-footer .action-btn:hover:not(:disabled) {
+            transform: scale(1.04);
+            box-shadow: 0 4px 15px rgba(0, 121, 107, 0.25);
+        }
+        .content-card .card-body .card-footer .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        /* تنسيق خاص بالواجبات */
+        .hw-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        .hw-status.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .hw-status.accepted {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .hw-status.rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .hw-status.not-submitted {
+            background: #e5e7eb;
+            color: #4b5563;
+        }
+        .hw-drive-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #2563eb;
+            background: #eff6ff;
+            padding: 3px 12px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .hw-drive-link:hover {
+            background: #dbeafe;
+            text-decoration: underline;
+        }
+        .teacher-note {
+            background: #f8fafc;
+            border-right: 4px solid #00796b;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: #1e293b;
+        }
+        .teacher-note strong {
+            color: #004d40;
+        }
+        .submission-info {
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: #64748b;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #7a9e94;
+        }
+        .empty-state i {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 12px;
+            opacity: 0.6;
+        }
+        #whatsapp-fab {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            background: linear-gradient(135deg, #00796b, #004d40);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(0, 121, 107, 0.35);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        #whatsapp-fab:hover {
+            transform: translateX(-50%) scale(1.04);
+            box-shadow: 0 12px 40px rgba(0, 121, 107, 0.45);
+        }
+        #whatsapp-fab i {
+            font-size: 1.4rem;
+            color: #a5d6a7;
+        }
+        #whatsapp-fab.hidden {
+            display: none;
+        }
+        .system-explainer {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(6px);
+            border-radius: 24px;
+            padding: 2rem;
+            margin-top: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.04);
+        }
+        .system-explainer h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #004d40;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .system-explainer h3 i {
+            color: #00796b;
+        }
+        .system-explainer .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.2rem;
+        }
+        .system-explainer .feature-item {
+            background: #f8fbfa;
+            border-radius: 16px;
+            padding: 1.2rem 1.5rem;
+            border-right: 4px solid #00796b;
+            transition: 0.3s;
+        }
+        .system-explainer .feature-item:hover {
+            transform: translateX(-4px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+        .system-explainer .feature-item .icon {
+            font-size: 1.8rem;
+            color: #00796b;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .system-explainer .feature-item h4 {
+            font-weight: 700;
+            color: #004d40;
+            font-size: 1.05rem;
+        }
+        .system-explainer .feature-item p {
+            color: #4a6a7a;
+            font-size: 0.95rem;
+            margin-top: 4px;
+            line-height: 1.6;
+        }
+        .system-explainer .highlight {
+            background: linear-gradient(135deg, #e0f2f1, #b2dfdb);
+            padding: 0.2rem 0.6rem;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #004d40;
+        }
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: #7a9e94;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(0, 77, 64, 0.06);
+            margin-top: 2rem;
+        }
+        footer i {
+            color: #00796b;
+        }
+        /* مودال التقديم */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-box {
+            background: white;
+            border-radius: 28px;
+            max-width: 500px;
+            width: 100%;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        .modal-box .close-modal {
+            position: absolute;
+            top: 12px;
+            left: 20px;
+            font-size: 1.8rem;
+            color: #9e9e9e;
+            cursor: pointer;
+            transition: 0.2s;
+            background: none;
+            border: none;
+        }
+        .modal-box .close-modal:hover {
+            color: #333;
+        }
+        .modal-box h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #004d40;
+            margin-bottom: 1.2rem;
+            border-bottom: 2px solid #e0f2f1;
+            padding-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .modal-box h3 i {
+            color: #00796b;
+        }
+        .modal-box label {
+            display: block;
+            font-weight: 600;
+            color: #1e293b;
+            margin-top: 1rem;
+            margin-bottom: 4px;
+        }
+        .modal-box input,
+        .modal-box textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            background: #f8fafc;
+        }
+        .modal-box input:focus,
+        .modal-box textarea:focus {
+            border-color: #00796b;
+            box-shadow: 0 0 0 4px rgba(0, 121, 107, 0.1);
+            background: white;
+        }
+        .modal-box .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 1.8rem;
+            flex-wrap: wrap;
+        }
+        .modal-box .modal-actions button {
+            padding: 10px 28px;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.3s;
+            flex: 1;
+        }
+        .modal-box .modal-actions .btn-primary {
+            background: linear-gradient(135deg, #00796b, #004d40);
+            color: white;
+        }
+        .modal-box .modal-actions .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(0, 121, 107, 0.3);
+        }
+        .modal-box .modal-actions .btn-secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+        .modal-box .modal-actions .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+        .modal-box .modal-message {
+            margin-top: 1rem;
+            padding: 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            display: none;
+        }
+        .modal-box .modal-message.success {
+            background: #d1fae5;
+            color: #065f46;
+            display: block;
+        }
+        .modal-box .modal-message.error {
+            background: #fee2e2;
+            color: #991b1b;
+            display: block;
+        }
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+                padding: 0.8rem 1rem;
+            }
+            .site-title {
+                font-size: 1.4rem;
+                justify-content: center;
+            }
+            .user-info {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .tabs-nav {
+                padding: 0.3rem 0.8rem;
+                gap: 4px;
+            }
+            .tab-btn {
+                padding: 8px 14px;
+                font-size: 0.8rem;
+            }
+            .tab-btn i {
+                font-size: 0.9rem;
+            }
+            .activation-bar {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .activation-bar .code-input-group {
+                justify-content: center;
+            }
+            .activation-bar .code-input-group input {
+                min-width: unset;
+                width: 100%;
+            }
+            #content-grid {
+                grid-template-columns: 1fr;
+            }
+            #whatsapp-fab {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+                width: calc(100% - 40px);
+                justify-content: center;
+            }
+            .system-explainer .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            .modal-box {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== الهيدر ===== -->
+    <header>
+        <div class="site-title">
+            <i class="fas fa-graduation-cap"></i>
+            ستار
+            <span class="subject-badge" id="subject-badge">الرياضيات</span>
+        </div>
+        <div class="user-info">
+            <span id="user-name"><i class="fas fa-user-circle"></i> جاري التحميل...</span>
+            <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> خروج</button>
+        </div>
+    </header>
+
+    <!-- ===== شريط التبويبات ===== -->
+    <nav class="tabs-nav" id="tabs-nav">
+        <button class="tab-btn" data-tab="lesson"><i class="fas fa-video"></i> الشروحات</button>
+        <button class="tab-btn" data-tab="exercise"><i class="fas fa-pen-fancy"></i> التدريبات</button>
+        <button class="tab-btn" data-tab="exam"><i class="fas fa-clipboard-list"></i> الامتحانات</button>
+        <button class="tab-btn" data-tab="file"><i class="fas fa-file-pdf"></i> الملفات</button>
+        <button class="tab-btn active-tab" data-tab="homework"><i class="fas fa-pencil-alt"></i> الواجبات</button>
+    </nav>
+
+    <!-- ===== المحتوى الرئيسي ===== -->
+    <main>
+        <!-- شريط التفعيل -->
+        <div class="activation-bar" id="activation-bar">
+            <div class="lock-info">
+                <i class="fas fa-lock"></i>
+                <div>
+                    <p>🔒 هذا المحتوى مقفل</p>
+                    <small>أدخل كود التفعيل الصحيح لفتح جميع محتويات المادة</small>
+                </div>
+            </div>
+            <div class="code-input-group">
+                <input type="text" id="activation-code" placeholder="مثال: ABC1-D2E3-FG45" disabled>
+                <button id="activate-btn" disabled>تفعيل</button>
+            </div>
+        </div>
+
+        <!-- شبكة المحتوى -->
+        <div id="content-grid">
+            <div class="empty-state">
+                <i class="fas fa-spinner fa-spin"></i>
+                جاري التحميل...
+            </div>
+        </div>
+
+        <!-- ===== شرح النظام ===== -->
+        <div class="system-explainer">
+            <h3><i class="fas fa-info-circle"></i> كيف يعمل هذا النظام؟</h3>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <span class="icon"><i class="fas fa-lock"></i></span>
+                    <h4>🔒 قفل المحتوى</h4>
+                    <p>المحتوى مغلق ولا يمكن رؤيته إلا بعد إدخال <span class="highlight">كود التفعيل</span> الصحيح. هذا يضمن أن الطلاب المصرح لهم فقط هم من يستطيعون الوصول.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon"><i class="fab fa-whatsapp"></i></span>
+                    <h4>📲 شراء الكود عبر واتساب</h4>
+                    <p>زر <span class="highlight">واتساب</span> الثابت يوجه الطالب للتواصل معك مباشرة لشراء كود التفعيل، مع إرسال بريده الإلكتروني تلقائياً.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon"><i class="fas fa-check-circle"></i></span>
+                    <h4>✅ تفعيل فوري</h4>
+                    <p>بعد إدخال الكود الصحيح، يتم <span class="highlight">فتح المحتوى تلقائياً</span> وتحديث واجهة المستخدم دون الحاجة لإعادة تحميل الصفحة.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon"><i class="fas fa-tasks"></i></span>
+                    <h4>📋 واجبات وتصحيح</h4>
+                    <p>يمكن للطالب تسليم الواجب عبر رابط Google Drive، ويظهر له حالته (<span class="highlight">قيد المراجعة، مقبول، مرفوض</span>) مع إمكانية عرض ملاحظة المدرس في حال الرفض.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon"><i class="fas fa-sync-alt"></i></span>
+                    <h4>⚡ تحديث لحظي</h4>
+                    <p>باستخدام <span class="highlight">Real-time Updates</span> من Firebase، أي تغيير تقوم به في لوحة الأدمن (تعديل حالة واجب، إضافة ملاحظة) يظهر <strong>فوراً</strong> أمام الطالب.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon"><i class="fas fa-shield-alt"></i></span>
+                    <h4>🛡️ آمن وسهل</h4>
+                    <p>النظام مصمم ليكون <span class="highlight">آمناً</span> (الروابط تتحقق من أنها من Google Drive) و <span class="highlight">سهل الاستخدام</span> على جميع الأجهزة، خاصة الموبايل.</p>
+                </div>
+            </div>
+            <div style="margin-top:1.2rem; padding:1rem; background:#e8f5e9; border-radius:16px; color:#2e7d32; font-weight:500; text-align:center;">
+                <i class="fas fa-lightbulb"></i> نصيحة: تأكد من حفظ ملاحظاتك في حقل <code style="background:#c8e6c9; padding:2px 10px; border-radius:8px;">teacherNote</code> داخل وثيقة <code style="background:#c8e6c9; padding:2px 10px; border-radius:8px;">submissions</code> لتظهر للطالب بشكل صحيح.
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== زر واتساب ===== -->
+    <button id="whatsapp-fab">
+        <i class="fab fa-whatsapp"></i>
+        شراء كود التفعيل عبر واتساب
+    </button>
+
+    <!-- ===== مودال تقديم الواجب ===== -->
+    <div class="modal-overlay" id="submitModal">
+        <div class="modal-box">
+            <button class="close-modal" id="closeSubmitModal">&times;</button>
+            <h3><i class="fas fa-upload"></i> تقديم الواجب</h3>
+            <div>
+                <label>عنوان الواجب</label>
+                <input type="text" id="submitTaskTitle" readonly style="background:#f1f5f9; color:#1e293b;">
+            </div>
+            <div>
+                <label>رابط Google Drive</label>
+                <input type="url" id="submitDriveLink" placeholder="https://drive.google.com/..." required>
+                <small style="color:#64748b; display:block; margin-top:4px;">يُفضل استخدام رابط مشاركة عام</small>
+            </div>
+            <div>
+                <label>ملاحظة (اختياري)</label>
+                <textarea id="submitNote" rows="2" placeholder="أي ملاحظات إضافية..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary" id="submitTaskBtn"><i class="fas fa-paper-plane"></i> تقديم</button>
+                <button class="btn-secondary" id="cancelSubmitBtn">إلغاء</button>
+            </div>
+            <div id="submitMessage" class="modal-message"></div>
+        </div>
+    </div>
+
+    <!-- ===== الفوتر ===== -->
+    <footer>
+        <i class="fas fa-graduation-cap"></i> 2025 منصة ستار — تعليم متكامل
+    </footer>
+
+    <!-- ========================================================== -->
+    <!-- Firebase SDK (مودرن) -->
+    <script type="importmap">
+        {
+            "imports": {
+                "firebase/app": "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js",
+                "firebase/auth": "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js",
+                "firebase/firestore": "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js"
+            }
+        }
+    </script>
+
+    <script type="module">
+        // ============================================================
+        // 1️⃣  استيراد جميع الدوال المطلوبة
+        // ============================================================
+        import { initializeApp } from "firebase/app";
+        import { getAuth, onAuthStateChanged, signOut } from "firebase/auth";
+        import {
+            getFirestore,
+            collection,
+            query,
+            where,
+            getDocs,
+            doc,
+            getDoc,
+            setDoc,
+            updateDoc,
+            addDoc,
+            onSnapshot,
+            serverTimestamp,
+            writeBatch,
+            // orderBy تم حذفه لأنه غير مستخدم الآن
+        } from "firebase/firestore";
+
+        // ============================================================
+        // 2️⃣  إعدادات Firebase
+        // ============================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyCTTOZc6-VEfYsxUkcty1a6fFGXljkR9Rs",
+            authDomain: "highschoolplatform.firebaseapp.com",
+            projectId: "highschoolplatform",
+            storageBucket: "highschoolplatform.firebasestorage.app",
+            messagingSenderId: "797608698957",
+            appId: "1:797608698957:web:c4ee40162dc163a82fa804"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // ============================================================
+        // 3️⃣  إعدادات المادة الحالية
+        // ============================================================
+        const SUBJECT = "math";
+        const SUBJECT_NAME = {
+            math: "الرياضيات",
+            arabic: "اللغة العربية",
+            english: "English",
+            science: "العلوم",
+            social: "الدراسات الاجتماعية"
+        } [SUBJECT] || "المادة";
+
+        document.getElementById('subject-badge').textContent = SUBJECT_NAME;
+
+        function getGradeFromPath() {
+            const path = window.location.pathname;
+            const match = path.match(/\/(\d)sec\//);
+            return match ? match[1] : '1';
+        }
+        const GRADE = getGradeFromPath();
+
+        // ============================================================
+        // 4️⃣  متغيرات عامة وعناصر DOM
+        // ============================================================
+        let currentUser = null;
+        let isActivated = false;
+        let currentTab = 'homework';
+        let unsubscribeSubmissions = null;
+
+        const tabsNav = document.getElementById('tabs-nav');
+        const contentGrid = document.getElementById('content-grid');
+        const activationBar = document.getElementById('activation-bar');
+        const activationCodeInput = document.getElementById('activation-code');
+        const activateBtn = document.getElementById('activate-btn');
+        const whatsappFab = document.getElementById('whatsapp-fab');
+        const userNameSpan = document.getElementById('user-name');
+
+        const submitModal = document.getElementById('submitModal');
+        const closeSubmitModal = document.getElementById('closeSubmitModal');
+        const cancelSubmitBtn = document.getElementById('cancelSubmitBtn');
+        const submitTaskBtn = document.getElementById('submitTaskBtn');
+        const submitTaskTitle = document.getElementById('submitTaskTitle');
+        const submitDriveLink = document.getElementById('submitDriveLink');
+        const submitNote = document.getElementById('submitNote');
+        const submitMessage = document.getElementById('submitMessage');
+
+        // ============================================================
+        // 5️⃣  دوال التفعيل
+        // ============================================================
+        function unlockUI() {
+            isActivated = true;
+            activationBar.classList.add('unlocked');
+            activationBar.querySelector('.lock-info i').className = 'fas fa-unlock';
+            activationBar.querySelector('.lock-info p').textContent = '🔓 المحتوى مفتوح!';
+            activationBar.querySelector('.lock-info small').textContent = 'يمكنك الآن مشاهدة جميع المحتويات.';
+            activationCodeInput.disabled = true;
+            activateBtn.disabled = true;
+            whatsappFab.classList.add('hidden');
+            loadContent(currentTab);
+        }
+
+        function lockUI() {
+            isActivated = false;
+            activationBar.classList.remove('unlocked');
+            activationBar.querySelector('.lock-info i').className = 'fas fa-lock';
+            activationBar.querySelector('.lock-info p').textContent = '🔒 هذا المحتوى مقفل';
+            activationBar.querySelector('.lock-info small').textContent = 'أدخل كود التفعيل الصحيح لفتح جميع محتويات المادة';
+            activationCodeInput.disabled = false;
+            activateBtn.disabled = false;
+            whatsappFab.classList.remove('hidden');
+            loadContent(currentTab);
+        }
+
+        async function checkUserActivation(uid) {
+            try {
+                const userRef = doc(db, 'users', uid);
+                const snap = await getDoc(userRef);
+                if (snap.exists() && snap.data().isActivated === true) {
+                    unlockUI();
+                } else {
+                    if (!snap.exists()) {
+                        await setDoc(userRef, {
+                            grade: GRADE,
+                            isActivated: false,
+                            createdAt: new Date().toISOString()
+                        });
+                    }
+                    lockUI();
+                }
+            } catch (e) {
+                console.error('خطأ في التحقق من التفعيل:', e);
+                contentGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-wifi"></i>
+                        تعذّر الاتصال، حاول تحديث الصفحة
+                    </div>
+                `;
+                lockUI();
+            }
+        }
+
+        activateBtn.addEventListener('click', async () => {
+            const code = activationCodeInput.value.trim().toUpperCase();
+            if (!code) return alert('📝 أدخل كود التفعيل');
+            if (!currentUser) return alert('يرجى تسجيل الدخول أولاً');
+
+            activateBtn.disabled = true;
+            try {
+                // رقم الوثيقة = الكود نفسه، فالطالب يقدر يقرأ كوده فقط
+                const codeRef = doc(db, 'activation_codes', code);
+                const codeSnap = await getDoc(codeRef);
+
+                if (!codeSnap.exists() || codeSnap.data().used === true) {
+                    return alert('❌ كود غير صحيح أو تم استخدامه من قبل');
+                }
+
+                // تفعيل الكود وحساب الطالب في عملية واحدة
+                const batch = writeBatch(db);
+                batch.update(codeRef, {
+                    used: true,
+                    usedBy: currentUser.email || currentUser.uid,
+                    usedAt: serverTimestamp()
+                });
+                batch.set(doc(db, 'users', currentUser.uid), {
+                    isActivated: true,
+                    grade: GRADE,
+                    activatedCode: code
+                }, { merge: true });
+                await batch.commit();
+
+                unlockUI();
+                alert('✅ تم تفعيل حسابك بنجاح! يمكنك الآن الوصول لجميع المحتويات.');
+                activationCodeInput.value = '';
+
+            } catch (err) {
+                console.error(err);
+                alert('⚠️ حدث خطأ أثناء التفعيل، حاول مرة أخرى');
+            } finally {
+                if (!isActivated) activateBtn.disabled = false;
+            }
+        });
+
+        // ============================================================
+        // 6️⃣  تحميل المحتوى حسب التبويب (مع دعم الواجبات)
+        // ============================================================
+        async function loadContent(tabType) {
+            if (unsubscribeSubmissions) {
+                unsubscribeSubmissions();
+                unsubscribeSubmissions = null;
+            }
+
+            if (tabType === 'homework') {
+                await loadHomework();
+                return;
+            }
+
+            // الطالب غير المفعّل لا يطلب المحتوى من قاعدة البيانات أصلاً
+            if (!isActivated) {
+                contentGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-lock"></i>
+                        فعّل حسابك بكود التفعيل لعرض المحتوى
+                    </div>
+                `;
+                return;
+            }
+
+            // باقي التبويبات
+            contentGrid.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    جاري التحميل...
+                </div>
+            `;
+
+            try {
+                const contentRef = collection(db, 'content');
+                const q = query(
+                    contentRef,
+                    where('grade', '==', GRADE),
+                    where('subject', '==', SUBJECT),
+                    where('contentType', '==', tabType)
+                );
+                const snapshot = await getDocs(q);
+
+                if (snapshot.empty) {
+                    contentGrid.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            لا يوجد محتوى متوفر حالياً
+                        </div>
+                    `;
+                    return;
+                }
+
+                contentGrid.innerHTML = '';
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    const card = document.createElement('div');
+                    card.className = 'content-card';
+
+                    let mediaHtml = '';
+                    if ((tabType === 'lesson' || tabType === 'video') && isActivated && data.mediaUrl) {
+                        const embedUrl = formatVideoUrl(data.mediaUrl);
+                        mediaHtml = `<iframe src="${embedUrl}" allowfullscreen loading="lazy"></iframe>`;
+                    } else {
+                        const iconMap = {
+                            lesson: 'fa-video',
+                            exercise: 'fa-pen-ruler',
+                            exam: 'fa-file-alt',
+                            file: 'fa-file-pdf'
+                        };
+                        const icon = iconMap[tabType] || 'fa-file';
+                        mediaHtml = `
+                            <div class="preview-icon"><i class="fas ${icon}"></i></div>
+                            ${!isActivated ? `
+                                <div class="locked-overlay">
+                                    <i class="fas fa-lock"></i>
+                                    <span>محتوى مقفل</span>
+                                </div>
+                            ` : ''}
+                        `;
+                    }
+
+                    const actionDisabled = !isActivated ? 'disabled' : '';
+                    const actionText = {
+                        lesson: 'تشغيل',
+                        exercise: 'تحميل',
+                        exam: 'بدء',
+                        file: 'تحميل'
+                    } [tabType] || 'فتح';
+
+                    const actionIcon = {
+                        lesson: 'fa-play',
+                        exercise: 'fa-download',
+                        exam: 'fa-arrow-right',
+                        file: 'fa-download'
+                    } [tabType] || 'fa-external-link-alt';
+
+                    card.innerHTML = `
+                        <div class="media-area">${mediaHtml}</div>
+                        <div class="card-body">
+                            <h3>${escapeHtml(data.title || 'بدون عنوان')}</h3>
+                            <p class="desc">${escapeHtml(data.description || '')}</p>
+                            <div class="card-footer">
+                                <span class="tag"><i class="far fa-clock"></i> ${isActivated ? 'متاح' : 'مقفل'}</span>
+                                <button class="action-btn" ${actionDisabled}>
+                                    <i class="fas ${actionIcon}"></i> ${actionText}
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    const actionBtn = card.querySelector('.action-btn');
+                    if (actionBtn) actionBtn.addEventListener('click', () => handleAction(data.mediaUrl || ''));
+                    contentGrid.appendChild(card);
+                });
+
+            } catch (err) {
+                console.error('خطأ في تحميل المحتوى:', err);
+                contentGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-wifi"></i>
+                        تعذّر تحميل المحتوى، حاول تحديث الصفحة
+                    </div>
+                `;
+            }
+        }
+
+        // ============================================================
+        // 7️⃣  تحميل الواجبات (Homework) بدون orderBy لتجنب الفهرس
+        // ============================================================
+        async function loadHomework() {
+            if (!currentUser) {
+                contentGrid.innerHTML = `<div class="empty-state">يرجى تسجيل الدخول</div>`;
+                return;
+            }
+
+            if (!isActivated) {
+                contentGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-lock"></i>
+                        فعّل حسابك بكود التفعيل لعرض الواجبات
+                    </div>
+                `;
+                return;
+            }
+
+            contentGrid.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    جاري تحميل الواجبات...
+                </div>
+            `;
+
+            try {
+                // 1. جلب المهام بدون orderBy
+                const tasksRef = collection(db, 'tasks');
+                // نجيب واجبات الصف بس، ونفلتر المادة هنا (يشتغل مع الواجبات القديمة كمان)
+                const tasksQuery = query(
+                    tasksRef,
+                    where('grade', '==', GRADE)
+                );
+                const tasksSnap = await getDocs(tasksQuery);
+
+                if (tasksSnap.empty) {
+                    contentGrid.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-tasks"></i>
+                            لا توجد واجبات حالياً
+                        </div>
+                    `;
+                    return;
+                }
+
+                // 2. تجميع المهام وفرزها يدوياً (الأحدث أولاً)
+                const tasks = [];
+                tasksSnap.forEach(doc => {
+                    const t = doc.data();
+                    if ((t.subject || t.subjectId) !== SUBJECT) return;
+                    tasks.push({ id: doc.id, ...t });
+                });
+                tasks.sort((a, b) => {
+                    const dateA = a.createdAt?.toDate?.() || new Date(0);
+                    const dateB = b.createdAt?.toDate?.() || new Date(0);
+                    return dateB - dateA; // تنازلي
+                });
+
+                // 3. الاستماع للتسليمات (Real-time)
+                const submissionsRef = collection(db, 'submissions');
+                const subQuery = query(
+                    submissionsRef,
+                    where('studentEmail', '==', currentUser.email),
+                    where('grade', '==', GRADE),
+                    where('subject', '==', SUBJECT)
+                );
+
+                if (unsubscribeSubmissions) unsubscribeSubmissions();
+                unsubscribeSubmissions = onSnapshot(subQuery, (snapshot) => {
+                    const submissionsMap = {};
+                    snapshot.forEach(doc => {
+                        const data = doc.data();
+                        submissionsMap[data.taskId] = { id: doc.id, ...data };
+                    });
+                    renderHomeworkCards(tasks, submissionsMap);
+                }, (error) => {
+                    console.error('خطأ في الاستماع للتسليمات:', error);
+                    renderHomeworkCards(tasks, {});
+                });
+
+            } catch (err) {
+                console.error('خطأ في تحميل الواجبات:', err);
+                contentGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-wifi"></i>
+                        تعذّر تحميل الواجبات، حاول تحديث الصفحة
+                    </div>
+                `;
+            }
+        }
+
+        // ============================================================
+        // 8️⃣  عرض بطاقات الواجبات
+        // ============================================================
+        const currentTaskTitles = {};
+
+        function renderHomeworkCards(tasks, submissionsMap) {
+            if (!tasks || tasks.length === 0) {
+                contentGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-tasks"></i>
+                        لا توجد واجبات حالياً
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            Object.keys(currentTaskTitles).forEach(k => delete currentTaskTitles[k]);
+            tasks.forEach(task => {
+                currentTaskTitles[task.id] = task.title || 'واجب';
+                const sub = submissionsMap[task.id] || null;
+                const status = sub ? sub.status : 'not-submitted';
+                const statusLabel = {
+                    'pending': '⏳ قيد المراجعة',
+                    'accepted': '✅ مقبول',
+                    'rejected': '❌ مرفوض',
+                    'not-submitted': '📝 غير مسلّم'
+                } [status] || 'غير معروف';
+
+                const statusClass = {
+                    'pending': 'pending',
+                    'accepted': 'accepted',
+                    'rejected': 'rejected',
+                    'not-submitted': 'not-submitted'
+                } [status] || 'not-submitted';
+
+                let subDetails = '';
+                if (sub) {
+                    if (sub.driveLink) {
+                        subDetails += `
+                            <div class="submission-info">
+                                <a href="${escapeHtml(sub.driveLink)}" target="_blank" class="hw-drive-link">
+                                    <i class="fas fa-external-link-alt"></i> فتح الرابط
+                                </a>
+                                <span>تم: ${formatDate(sub.createdAt)}</span>
+                            </div>
+                        `;
+                    }
+                    if (sub.teacherNote) {
+                        subDetails += `
+                            <div class="teacher-note">
+                                <strong><i class="fas fa-chalkboard-teacher"></i> ملاحظة المدرس:</strong>
+                                ${escapeHtml(sub.teacherNote)}
+                            </div>
+                        `;
+                    }
+                    if (sub.studentNote) {
+                        subDetails += `
+                            <div class="submission-info" style="color:#475569; margin-top:4px;">
+                                <i class="fas fa-comment"></i> ملاحظتك: ${escapeHtml(sub.studentNote)}
+                            </div>
+                        `;
+                    }
+                }
+
+                let actionButton = '';
+                if (status === 'pending') {
+                    actionButton = `<span class="hw-status pending">⏳ قيد المراجعة</span>`;
+                } else if (status === 'accepted') {
+                    actionButton = `<span class="hw-status accepted">✅ مقبول</span>`;
+                } else if (task.status === 'closed') {
+                    actionButton = `<span class="hw-status rejected">🔒 الواجب مغلق</span>`;
+                } else {
+                    actionButton = `
+                        <button class="action-btn" data-task-id="${task.id}">
+                            <i class="fas fa-upload"></i> تقديم
+                        </button>
+                    `;
+                }
+
+                const description = task.description || '';
+                const dueRaw = task.deadline || task.dueDate;
+                const dueDate = dueRaw ? formatDate(dueRaw) : '';
+
+                html += `
+                    <div class="content-card">
+                        <div class="media-area" style="min-height:100px; background:#e8f0ed;">
+                            <div class="preview-icon"><i class="fas fa-pencil-alt"></i></div>
+                            ${!isActivated ? `
+                                <div class="locked-overlay">
+                                    <i class="fas fa-lock"></i>
+                                    <span>مقفل</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div class="card-body">
+                            <h3>${escapeHtml(task.title)}</h3>
+                            ${description ? `<p class="desc">${escapeHtml(description)}</p>` : ''}
+                            ${dueDate ? `<div style="font-size:0.85rem; color:#64748b; margin-bottom:8px;"><i class="far fa-calendar-alt"></i> الاستحقاق: ${dueDate}</div>` : ''}
+                            <div class="hw-status ${statusClass}" style="margin-bottom:8px;">
+                                ${statusLabel}
+                            </div>
+                            ${subDetails}
+                            <div class="card-footer" style="margin-top:12px;">
+                                <span class="tag"><i class="far fa-clock"></i> ${isActivated ? 'متاح' : 'مقفل'}</span>
+                                ${isActivated ? actionButton : `<span style="color:#9ca3af;">فعّل حسابك لتقديم</span>`}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            contentGrid.innerHTML = html;
+            contentGrid.querySelectorAll('button[data-task-id]').forEach(btn => {
+                btn.addEventListener('click', () => openSubmitModal(btn.dataset.taskId));
+            });
+        }
+
+        // ============================================================
+        // 9️⃣  دوال مساعدة
+        // ============================================================
+        function formatDate(timestamp) {
+            if (!timestamp) return '';
+            const d = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+            return d.toLocaleDateString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric' });
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m] || m));
+        }
+
+        function formatVideoUrl(url) {
+            if (!url) return '';
+            url = String(url).trim();
+            // Google Drive: أي رابط مشاركة أو تحميل أو معاينة → صيغة العرض داخل الصفحة
+            const drive = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=download&)?id=)([\w-]{10,})/);
+            if (drive) return `https://drive.google.com/file/d/${drive[1]}/preview`;
+            // YouTube
+            if (url.includes('youtube.com/watch')) {
+                const v = url.match(/[?&]v=([\w-]{6,})/);
+                if (v) return `https://www.youtube.com/embed/${v[1]}?rel=0`;
+            }
+            if (url.includes('youtu.be/')) {
+                const id = url.split('youtu.be/')[1]?.split(/[?&]/)[0];
+                if (id) return `https://www.youtube.com/embed/${id}?rel=0`;
+            }
+            if (url.includes('youtube.com/embed/')) return url;
+            return url;
+        }
+
+        window.handleAction = (url) => {
+            if (!isActivated) {
+                alert('🔐 فعّل حسابك أولاً لفتح محتوى المادة');
+                return;
+            }
+            if (!url) {
+                alert('⚠️ لا يوجد رابط لهذا المحتوى');
+                return;
+            }
+            window.open(formatVideoUrl(url), '_blank');
+        };
+
+        // ============================================================
+        // 🔟  مودال تقديم الواجب
+        // ============================================================
+        function openSubmitModal(taskId, taskTitle) {
+            if (!currentUser) {
+                alert('يرجى تسجيل الدخول أولاً');
+                return;
+            }
+            if (!isActivated) {
+                alert('🔐 يجب تفعيل الحساب أولاً لتقديم الواجب');
+                return;
+            }
+            submitTaskBtn.dataset.taskId = taskId;
+            submitTaskTitle.value = taskTitle || currentTaskTitles[taskId] || 'واجب';
+            submitDriveLink.value = '';
+            submitNote.value = '';
+            submitMessage.className = 'modal-message';
+            submitMessage.style.display = 'none';
+            submitModal.classList.add('active');
+        }
+        window.openSubmitModal = openSubmitModal;
+
+        function closeModal() {
+            submitModal.classList.remove('active');
+        }
+        closeSubmitModal.addEventListener('click', closeModal);
+        cancelSubmitBtn.addEventListener('click', closeModal);
+        submitModal.addEventListener('click', (e) => {
+            if (e.target === submitModal) closeModal();
+        });
+
+        submitTaskBtn.addEventListener('click', async () => {
+            const taskId = submitTaskBtn.dataset.taskId;
+            const driveLink = submitDriveLink.value.trim();
+            const note = submitNote.value.trim();
+
+            if (!driveLink) {
+                showModalMessage('الرجاء إدخال رابط Google Drive', 'error');
+                return;
+            }
+            if (!driveLink.includes('drive.google.com')) {
+                showModalMessage('الرجاء إدخال رابط صحيح من Google Drive', 'error');
+                return;
+            }
+
+            submitTaskBtn.disabled = true;
+            try {
+                const taskDoc = await getDoc(doc(db, 'tasks', taskId));
+                let taskData = {};
+                if (taskDoc.exists()) {
+                    taskData = taskDoc.data();
+                } else {
+                    showModalMessage('المهمة غير موجودة', 'error');
+                    return;
+                }
+
+                const submission = {
+                    taskId: taskId,
+                    taskTitle: taskData.title || 'بدون عنوان',
+                    studentEmail: currentUser.email,
+                    studentName: currentUser.displayName || currentUser.email || 'طالب',
+                    grade: GRADE,
+                    subject: SUBJECT,
+                    driveLink: driveLink,
+                    studentNote: note || '',
+                    status: 'pending',
+                    createdAt: serverTimestamp(),
+                    reviewedAt: null,
+                    teacherNote: ''
+                };
+
+                await addDoc(collection(db, 'submissions'), submission);
+
+                showModalMessage('✅ تم تقديم الواجب بنجاح! في انتظار مراجعة المدرس.', 'success');
+                setTimeout(() => {
+                    closeModal();
+                }, 1500);
+
+            } catch (err) {
+                console.error('خطأ في تقديم الواجب:', err);
+                showModalMessage('❌ تعذّر إرسال الواجب، حاول مرة أخرى', 'error');
+            } finally {
+                submitTaskBtn.disabled = false;
+            }
+        });
+
+        function showModalMessage(msg, type) {
+            submitMessage.textContent = msg;
+            submitMessage.className = 'modal-message ' + type;
+            submitMessage.style.display = 'block';
+        }
+
+        // ============================================================
+        // 1️⃣1️⃣  التبديل بين التبويبات
+        // ============================================================
+        tabsNav.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabsNav.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active-tab'));
+                btn.classList.add('active-tab');
+                currentTab = btn.dataset.tab;
+                loadContent(currentTab);
+            });
+        });
+
+        // ============================================================
+        // 1️⃣2️⃣  زر واتساب
+        // ============================================================
+        whatsappFab.addEventListener('click', () => {
+            const email = currentUser?.email || prompt('📧 أدخل بريدك الإلكتروني لإرساله للمدرس:');
+            if (email) {
+                const msg = `اريد شراء كود تفعيل لمادة ${SUBJECT_NAME}\nالايميل: ${email}`;
+                window.open(`https://wa.me/201211493385?text=${encodeURIComponent(msg)}`, '_blank');
+            }
+        });
+
+        // ============================================================
+        // 1️⃣3️⃣  مراقبة حالة المصادقة
+        // ============================================================
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                alert('يرجى تسجيل الدخول أولاً للوصول إلى المحتوى');
+                window.location.href = '../index.html';
+                return;
+            }
+            currentUser = user;
+
+            try {
+                const userDoc = await getDoc(doc(db, 'users', user.uid));
+                if (userDoc.exists()) {
+                    const data = userDoc.data();
+                    userNameSpan.innerHTML = `<i class="fas fa-user-circle"></i> ${data.fullName || user.displayName || 'طالب'}`;
+                } else {
+                    userNameSpan.innerHTML = `<i class="fas fa-user-circle"></i> ${user.displayName || 'طالب'}`;
+                }
+            } catch (e) {
+                userNameSpan.innerHTML = `<i class="fas fa-user-circle"></i> ${user.displayName || 'طالب'}`;
+            }
+
+            await checkUserActivation(user.uid);
+        });
+
+        // ============================================================
+        // 1️⃣4️⃣  تسجيل الخروج
+        // ============================================================
+        window.logout = async function() {
+            try {
+                if (unsubscribeSubmissions) {
+                    unsubscribeSubmissions();
+                    unsubscribeSubmissions = null;
+                }
+                await signOut(auth);
+                window.location.href = '../index.html';
+            } catch (error) {
+                alert('حدث خطأ أثناء تسجيل الخروج: ' + error.message);
+            }
+        };
+
+        // ============================================================
+        // 1️⃣5️⃣  جعل الدوال عامة للاستخدام في onclick
+        // ============================================================
+        window.handleAction = window.handleAction;
+        window.openSubmitModal = openSubmitModal;
+        window.logout = window.logout;
+
+        console.log(`✅ صفحة ${SUBJECT_NAME} جاهزة للصف ${GRADE} مع نظام الواجبات المتكامل (بدون فهرس)`);
+    </script>
+
+</body>
+</html>

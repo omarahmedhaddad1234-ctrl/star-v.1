@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة إدارة الأكواد - منصة ستار</title>
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+body{
+background:#0f172a;
+color:white;
+padding:20px;
+}
+.container{
+max-width:1400px;
+margin:auto;
+}
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+flex-wrap:wrap;
+gap:15px;
+}
+.stats{
+display:flex;
+gap:15px;
+margin-bottom:20px;
+flex-wrap:wrap;
+}
+.stat{
+background:#1e293b;
+padding:20px;
+border-radius:12px;
+min-width:180px;
+text-align:center;
+}
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:12px;
+margin-bottom:20px;
+}
+button{
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+.generate{
+background:#22c55e;
+color:white;
+}
+.delete{
+background:#ef4444;
+color:white;
+}
+.logout-btn{
+background:#ef4444;
+color:white;
+padding:10px 20px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+border:none;
+}
+.logout-btn:hover{
+background:#dc2626;
+}
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+overflow-x:auto;
+display:block;
+}
+th,td{
+padding:12px;
+border-bottom:1px solid #334155;
+text-align:center;
+}
+th{
+background:#111827;
+}
+.search{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+margin-top:15px;
+}
+.used{
+color:#ef4444;
+}
+.unused{
+color:#22c55e;
+}
+@media (max-width:700px){
+th,td{font-size:0.8rem;padding:8px;}
+.header{flex-direction:column;align-items:stretch;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="header">
+<h1>🌟 لوحة إدارة أكواد التفعيل</h1>
+<div style="display:flex; gap:10px;">
+<button class="generate" onclick="generateCode()">➕ إنشاء كود جديد</button>
+<button class="logout-btn" onclick="logout()">🚪 تسجيل الخروج</button>
+</div>
+</div>
+
+<div class="stats">
+<div class="stat"><h3 id="totalCodes">0</h3><p>إجمالي الأكواد</p></div>
+<div class="stat"><h3 id="usedCodesCount">0</h3><p>تم استخدامها</p></div>
+<div class="stat"><h3 id="unusedCodesCount">0</h3><p>غير مستخدمة</p></div>
+</div>
+
+<div class="card">
+<h2>🔍 بحث</h2>
+<input type="text" id="searchInput" class="search" placeholder="ابحث بالكود أو الإيميل..." oninput="renderCodes()">
+</div>
+
+<div class="card">
+<h2 class="unused">✅ الأكواد غير المستخدمة</h2>
+<div style="overflow-x:auto;">
+<table>
+<thead><tr><th>الكود</th><th>تاريخ الإنشاء</th><th>حذف</th></tr></thead>
+<tbody id="unusedTable"></tbody>
+</table>
+</div>
+</div>
+
+<div class="card">
+<h2 class="used">❌ الأكواد المستخدمة</h2>
+<div style="overflow-x:auto;">
+<table>
+<thead><tr><th>الكود</th><th>الإيميل</th><th>تاريخ الاستخدام</th><th>حذف</th></tr></thead>
+<tbody id="usedTable"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<script type="module">
+// ============================================================
+// استيراد Firebase (نفس الإعدادات الموحدة للمشروع)
+// ============================================================
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+import {
+getFirestore,
+collection,
+deleteDoc,
+doc,
+setDoc,
+serverTimestamp,
+onSnapshot
+} from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+import {
+getAuth,
+onAuthStateChanged,
+signOut
+} from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
+
+// ============================================================
+// إعدادات Firebase (نفس المستخدمة في index.html و admain/home.html)
+// ============================================================
+const firebaseConfig = {
+  apiKey: "AIzaSyCTTOZc6-VEfYsxUkcty1a6fFGXljkR9Rs",
+  authDomain: "highschoolplatform.firebaseapp.com",
+  projectId: "highschoolplatform",
+  storageBucket: "highschoolplatform.firebasestorage.app",
+  messagingSenderId: "797608698957",
+  appId: "1:797608698957:web:c4ee40162dc163a82fa804"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+// ============================================================
+// عناصر DOM
+// ============================================================
+const usedTable = document.getElementById("usedTable");
+const unusedTable = document.getElementById("unusedTable");
+const searchInput = document.getElementById("searchInput");
+
+// ============================================================
+// دوال توليد الأكواد
+// ============================================================
+function randomPart() {
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  let result = "";
+  for (let i = 0; i < 4; i++) result += chars[Math.floor(Math.random() * chars.length)];
+  return result;
+}
+
+function createCode() {
+  return randomPart() + "-" + randomPart() + "-" + randomPart();
+}
+
+// ============================================================
+// إنشاء كود جديد (مع إضافة للمدير فقط)
+// ============================================================
+window.generateCode = async () => {
+  try {
+    const code = createCode();
+    // رقم الوثيقة = الكود نفسه، عشان الطالب يقدر يقرأ كوده هو بس
+    await setDoc(doc(db, "activation_codes", code), {
+      code: code,
+      used: false,
+      usedBy: null,
+      createdAt: serverTimestamp(),
+      usedAt: null
+    });
+    alert("✅ تم إنشاء الكود: " + code);
+  } catch (err) {
+    console.error(err);
+    alert("❌ حدث خطأ أثناء إنشاء الكود، حاول مرة أخرى");
+  }
+};
+
+// ============================================================
+// حذف كود
+// ============================================================
+window.deleteCode = async (id) => {
+  if (!confirm("⚠️ هل تريد حذف هذا الكود نهائياً؟")) return;
+  try {
+    await deleteDoc(doc(db, "activation_codes", id));
+  } catch (err) {
+    console.error(err);
+    alert("❌ فشل الحذف: " + err.message);
+  }
+};
+
+// ============================================================
+// تحميل وعرض الأكواد (اشتراك واحد + بحث محلي)
+// ============================================================
+let allCodes = [];
+let unsubscribeCodes = null;
+let migrating = false;
+
+function escapeHtml(str) {
+  if (!str) return "";
+  return String(str).replace(/[&<>"']/g, function (m) {
+    if (m === "&") return "&amp;";
+    if (m === "<") return "&lt;";
+    if (m === ">") return "&gt;";
+    if (m === '"') return "&quot;";
+    return "&#39;";
+  });
+}
+
+function renderCodes() {
+  usedTable.innerHTML = "";
+  unusedTable.innerHTML = "";
+  let total = 0, usedCount = 0, unusedCount = 0;
+  const search = (searchInput.value || "").toLowerCase().trim();
+
+  allCodes.forEach((item) => {
+    const data = item.data;
+    const code = (data.code || "").toLowerCase();
+    const email = (data.usedBy || "").toLowerCase();
+    if (search && !code.includes(search) && !email.includes(search)) return;
+    total++;
+
+    if (data.used) {
+      usedCount++;
+      usedTable.innerHTML += `
+        <tr>
+          <td>${escapeHtml(data.code)}</td>
+          <td>${escapeHtml(data.usedBy || "-")}</td>
+          <td>${data.usedAt?.toDate ? data.usedAt.toDate().toLocaleString() : "-"}</td>
+          <td><button class="delete" onclick="deleteCode('${item.id}')">🗑️ حذف</button></td>
+        </tr>
+      `;
+    } else {
+      unusedCount++;
+      unusedTable.innerHTML += `
+        <tr>
+          <td>${escapeHtml(data.code)}</td>
+          <td>${data.createdAt?.toDate ? data.createdAt.toDate().toLocaleString() : "-"}</td>
+          <td><button class="delete" onclick="deleteCode('${item.id}')">🗑️ حذف</button></td>
+        </tr>
+      `;
+    }
+  });
+
+  if (!unusedTable.innerHTML) unusedTable.innerHTML = '<tr><td colspan="3" style="color:#94a3b8;">لا توجد أكواد غير مستخدمة</td></tr>';
+  if (!usedTable.innerHTML) usedTable.innerHTML = '<tr><td colspan="4" style="color:#94a3b8;">لا توجد أكواد مستخدمة</td></tr>';
+
+  document.getElementById("totalCodes").innerText = total;
+  document.getElementById("usedCodesCount").innerText = usedCount;
+  document.getElementById("unusedCodesCount").innerText = unusedCount;
+}
+
+// الأكواد القديمة اتخزنت بأرقام عشوائية؛ ننقلها لرقم = الكود نفسه مرة واحدة
+async function migrateLegacyCodes() {
+  if (migrating) return;
+  const legacy = allCodes.filter((c) => c.data.code && c.id !== c.data.code);
+  if (!legacy.length) return;
+  migrating = true;
+  try {
+    for (const item of legacy) {
+      await setDoc(doc(db, "activation_codes", item.data.code), item.data);
+      await deleteDoc(doc(db, "activation_codes", item.id));
+    }
+  } catch (err) {
+    console.error("تعذّر ترحيل بعض الأكواد القديمة:", err);
+  } finally {
+    migrating = false;
+  }
+}
+
+function loadCodes() {
+  if (unsubscribeCodes) return;
+  unsubscribeCodes = onSnapshot(collection(db, "activation_codes"), (snapshot) => {
+    allCodes = snapshot.docs.map((docSnap) => ({ id: docSnap.id, data: docSnap.data() }));
+    renderCodes();
+    migrateLegacyCodes();
+  }, (err) => {
+    console.error(err);
+    unusedTable.innerHTML = '<tr><td colspan="3" style="color:#fca5a5;">تعذّر تحميل الأكواد</td></tr>';
+  });
+}
+
+// إتاحة البحث والتحميل من داخل الصفحة
+window.renderCodes = renderCodes;
+window.loadCodes = loadCodes;
+
+console.log('✅ لوحة الأكواد جاهزة وتعتمد على Firebase Auth');
+</script>
+</body>
+</html>
